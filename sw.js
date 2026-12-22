@@ -1,9 +1,15 @@
 'use strict';
 
-const CACHE_NAME = 'jak101fm-shell-v1';
+const CACHE_NAME = 'jak101fm-shell-v2';
 const APP_SHELL = [
   './',
   './manifest.webmanifest',
+  './fonts/barlow-500.woff2',
+  './fonts/barlow-700.woff2',
+  './fonts/barlow-800.woff2',
+  './fonts/plexmono-500.woff2',
+  './fonts/plexmono-600.woff2',
+  './fonts/plexmono-700.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

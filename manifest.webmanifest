@@ -2,7 +2,7 @@
   "id": "./",
   "name": "JAK 101 FM · Radio Jakarta",
   "short_name": "JAK 101 FM",
-  "description": "Dengarkan siaran langsung JAK 101 FM Jakarta 101.0 MHz.",
+  "description": "Dengarkan siaran langsung JAK 101 FM Jakarta 101.0 MHz. Pantau juga Instagram dan TikTok @jak101fm.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#091c30",
-  "theme_color": "#091c30",
+  "background_color": "#071a2c",
+  "theme_color": "#071a2c",
   "categories": [
     "music",
     "entertainment"
