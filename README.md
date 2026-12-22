@@ -3,6 +3,7 @@
 PWA radio streaming untuk **JAK 101 FM Jakarta (101.0 MHz)**. Aplikasi berjalan sebagai jendela standalone di Vivaldi dan di-deploy otomatis lewat Vercel.
 
 - **Live:** https://jak-101-fm.vercel.app/
+- **Repo:** https://github.com/subhanaristiadi/jak-101-fm
 - **Stream radio:** `https://ic2.mari.co.id:8443/jakfm`
 - **Dengarkan di NOICE:** https://open.noice.id/catalog/92ef0b2b-061a-482d-bf2c-8b9fe6a49d84
 
