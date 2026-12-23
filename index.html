@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a2c">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="description" content="Dengarkan siaran langsung JAK 101 FM Jakarta 101.0 MHz di pemutar radio. Pantau juga Instagram dan TikTok @jak101fm.">
+<meta name="description" content="Dengarkan siaran langsung JAK 101 FM Jakarta 101.0 MHz di pemutar radio dengan sleep timer dan pengingat jadwal program. Pantau juga Instagram dan TikTok @jak101fm.">
 <meta name="application-name" content="JAK 101 FM">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -204,6 +204,100 @@ footer a svg{width:12px;height:12px}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tools{display:grid;gap:18px;margin-top:18px}
+.tool{margin-top:0;padding:20px 22px}
+.tool-head{display:flex;align-items:center;gap:13px}
+.tool-icon{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(115,199,255,.28);border-radius:15px;background:radial-gradient(circle at 30% 20%,rgba(115,199,255,.25),rgba(8,27,46,.75));color:var(--cyan);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.tool-icon svg{display:block;width:24px;height:24px}
+.tool-title{flex:1;min-width:0}
+.tool-title .eyebrow{margin-bottom:3px;font-size:.62rem}
+.tool-title h2{margin:0;font-size:clamp(1.25rem,3vw,1.5rem);font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.pill{flex:none;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(5,16,28,.5);font:600 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:border-color .2s ease,background .2s ease,color .2s ease}
+.pill[data-on="true"]{border-color:rgba(255,215,156,.5);background:rgba(255,215,156,.12);color:var(--amber);box-shadow:0 0 18px -6px rgba(255,215,156,.45)}
+.tool-copy{max-width:62ch;margin:12px 0 0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.timer-face{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(4,15,27,.72),rgba(7,22,38,.55));box-shadow:inset 0 2px 12px rgba(1,9,18,.55);transition:border-color .2s ease,box-shadow .2s ease}
+.timer-face[data-armed="true"]{border-color:rgba(115,199,255,.4);box-shadow:inset 0 2px 12px rgba(1,9,18,.55),0 0 26px -14px rgba(115,199,255,.7)}
+.timer-label{font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.timer-digits{margin-left:auto;font:700 clamp(2rem,7vw,2.7rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:var(--dim);transition:color .2s ease,text-shadow .2s ease}
+.timer-face[data-armed="true"] .timer-digits{color:#fff;text-shadow:0 0 22px rgba(115,199,255,.55)}
+.timer-until{flex-basis:100%;font:500 .72rem/1.4 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.timer-face[data-armed="true"] .timer-until{color:var(--amber)}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:38px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.035);color:var(--ink);font:600 .8rem var(--mono);letter-spacing:.02em;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+.chip:hover{background:rgba(115,199,255,.13);border-color:rgba(115,199,255,.5);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{border-color:rgba(255,215,156,.65);background:linear-gradient(180deg,rgba(255,215,156,.24),rgba(255,215,156,.1));color:var(--amber);box-shadow:0 0 20px -10px rgba(255,215,156,.6)}
+.custom-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.custom-row input{flex:1 1 110px;min-width:0;min-height:42px;padding:0 13px;border:1px solid var(--line-strong);border-radius:12px;background:rgba(4,15,27,.6);color:var(--ink);font:600 .86rem var(--mono);color-scheme:dark}
+.custom-row input::placeholder{color:var(--dim);font-weight:500}
+.custom-row input:focus{border-color:rgba(115,199,255,.6)}
+.btn-subtle{min-height:42px;padding:0 16px;border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(180deg,rgba(115,199,255,.15),rgba(115,199,255,.06));color:var(--ink);font:600 .8rem var(--sans);letter-spacing:.02em;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.btn-subtle:hover{background:rgba(115,199,255,.2);border-color:rgba(115,199,255,.55);transform:translateY(-1px)}
+.btn-subtle.danger{border-color:rgba(255,143,122,.35);background:rgba(255,143,122,.08);color:#ffc4b8}
+.btn-subtle.danger:hover{border-color:rgba(255,143,122,.6);background:rgba(255,143,122,.16)}
+.schedule{margin-top:0}
+.section-copy{max-width:60ch;margin:9px 0 0;font-size:.93rem;line-height:1.5;color:var(--muted)}
+.schedule-card{margin-top:16px;padding:0;overflow:hidden}
+.notify-row{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(5,16,28,.35)}
+.notify-icon{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:rgba(115,199,255,.08);color:var(--cyan)}
+.notify-icon svg{display:block;width:18px;height:18px}
+.notify-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.notify-copy strong{font-size:.86rem;font-weight:700}
+.notify-copy span{font:500 .72rem/1.45 var(--mono);color:var(--muted)}
+.notify-row .btn-subtle{flex:none;min-height:38px;padding:0 14px;font-size:.76rem}
+.schedule-group{margin:0;padding:13px 18px 7px;font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.show + .schedule-group{border-top:1px solid var(--line)}
+.schedule-group + .show{border-top:0}
+.show{display:grid;grid-template-columns:86px minmax(0,1fr) 42px;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);transition:background .2s ease}
+.show-time{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.show-start{font-size:.95rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.show-end{font-size:.68rem;font-weight:500;letter-spacing:.01em;color:var(--dim)}
+.show-end:before{content:"– "}
+.show-info{min-width:0}
+.show-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.show-title{margin:0;font-size:1rem;font-weight:700;line-height:1.25;letter-spacing:-.005em}
+.show-now{padding:3px 8px;border:1px solid rgba(255,143,122,.45);border-radius:999px;background:rgba(255,143,122,.15);font:600 .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#ffc4b8;white-space:nowrap}
+.show-hosts{margin:4px 0 0;font-size:.82rem;line-height:1.4;color:var(--muted)}
+.show[data-now="true"]{background:linear-gradient(90deg,rgba(115,199,255,.12),rgba(115,199,255,.02))}
+.show[data-now="true"] .show-start{color:var(--cyan)}
+.bell{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line-strong);border-radius:50%;background:rgba(255,255,255,.035);color:var(--muted);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+.bell svg{display:block;width:19px;height:19px}
+.bell:hover{color:var(--ink);border-color:rgba(115,199,255,.55);background:rgba(115,199,255,.12);transform:translateY(-1px)}
+.bell[aria-pressed="true"]{border-color:rgba(255,215,156,.8);background:linear-gradient(180deg,#ffe3b5,#ffd79c);color:#1b1300;box-shadow:0 0 22px -8px rgba(255,215,156,.75)}
+.schedule-note{margin:12px 2px 0;font:500 .7rem/1.55 var(--mono);letter-spacing:.01em;color:var(--dim)}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 32px));pointer-events:none}
+.toasts:empty{display:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border:1px solid rgba(115,199,255,.36);border-radius:16px;background:linear-gradient(180deg,rgba(15,42,68,.97),rgba(6,20,35,.97));box-shadow:0 22px 48px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);animation:toast-in .25s ease both}
+.toast-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,215,156,.36);border-radius:11px;background:rgba(255,215,156,.14);color:var(--amber)}
+.toast-icon svg{display:block;width:18px;height:18px}
+.toast-body{flex:1;min-width:0}
+.toast-body strong{display:block;font-size:.9rem;font-weight:700;line-height:1.25}
+.toast-body p{margin:3px 0 0;font-size:.8rem;line-height:1.4;color:var(--muted)}
+.toast-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+.toast-action{min-height:32px;padding:0 12px;border:1px solid rgba(115,199,255,.45);border-radius:999px;background:rgba(115,199,255,.14);color:var(--ink);font:600 .74rem var(--sans);transition:background .15s ease,border-color .15s ease}
+.toast-action:hover{background:rgba(115,199,255,.24);border-color:rgba(115,199,255,.7)}
+.toast-close{flex:none;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--dim);font-size:1.15rem;line-height:1}
+.toast-close:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.toast.is-leaving{opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:560px){
+  .tool{padding:17px 16px}
+  .notify-row{flex-wrap:wrap;padding:13px 15px}
+  .notify-row .btn-subtle{width:100%}
+  .show{grid-template-columns:80px minmax(0,1fr) 42px;gap:10px;padding:11px 15px}
+  .show-start{font-size:.88rem}
+  .show-title{font-size:.95rem}
+  .show-hosts{font-size:.79rem}
+}
+@media(max-width:440px){
+  .tool{padding:16px 15px}
+  .timer-digits{font-size:2rem}
+  .preset-row .chip{flex:1 1 calc(33.333% - 6px);padding:0 8px}
+  .schedule-group{padding:12px 15px 6px}
+  .schedule-card .notify-row{padding:12px 15px}
+  .toasts{right:12px;bottom:12px;left:12px;width:auto}
+}
 </style>
 </head>
 <body>
@@ -232,6 +326,50 @@ footer a svg{width:12px;height:12px}
 <div class="metadata"><span class="lamp" aria-hidden="true"></span><span id="status" role="status">Siap diputar</span></div>
 </div>
 </section>
+<section class="tools" aria-label="Sleep timer dan pengingat program">
+<article class="deck tool" id="sleep" aria-labelledby="sleep-title">
+<div class="tool-head">
+<span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg></span>
+<div class="tool-title"><p class="eyebrow">Biar tidur lebih tenang</p><h2 id="sleep-title">Sleep timer</h2></div>
+<span class="pill" id="sleep-badge" data-on="false">Mati</span>
+</div>
+<p class="tool-copy">Putar siaran seperti biasa lalu pilih durasi. Volume mengecil perlahan di 10 detik terakhir dan siaran berhenti otomatis saat waktu habis.</p>
+<div class="timer-face" id="sleep-face" data-armed="false">
+<span class="timer-label">Sisa waktu</span>
+<span class="timer-digits" id="sleep-countdown" role="timer" aria-label="Sisa waktu sleep timer">00:00</span>
+<span class="timer-until" id="sleep-until">Timer belum aktif</span>
+</div>
+<div class="preset-row" role="group" aria-label="Pilihan durasi sleep timer">
+<button class="chip" type="button" data-sleep-min="15" aria-pressed="false">15 mnt</button>
+<button class="chip" type="button" data-sleep-min="30" aria-pressed="false">30 mnt</button>
+<button class="chip" type="button" data-sleep-min="45" aria-pressed="false">45 mnt</button>
+<button class="chip" type="button" data-sleep-min="60" aria-pressed="false">60 mnt</button>
+<button class="chip" type="button" data-sleep-min="90" aria-pressed="false">90 mnt</button>
+</div>
+<div class="custom-row">
+<label class="sr-only" for="sleep-custom">Durasi khusus dalam menit</label>
+<input id="sleep-custom" type="number" inputmode="numeric" min="1" max="600" step="1" placeholder="Menit (1–600)">
+<button class="btn-subtle" id="sleep-set" type="button">Setel durasi</button>
+<button class="btn-subtle danger" id="sleep-cancel" type="button" hidden>Batalkan timer</button>
+</div>
+</article>
+<section class="schedule" aria-labelledby="schedule-title">
+<div class="social-head schedule-head">
+<p class="eyebrow">Pengingat acara</p>
+<h2 id="schedule-title">Jadwal &amp; pengingat program</h2>
+<p class="section-copy">Tandai acara favoritmu dengan ikon lonceng. Saat acara dimulai, JAK 101 FM mengingatkan lewat notifikasi dan pemberitahuan di aplikasi.</p>
+</div>
+<div class="deck schedule-card">
+<div class="notify-row">
+<span class="notify-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.6 5.4 2.4 6.2.3.3.1.8-.4.8H4c-.5 0-.7-.5-.4-.8C4.4 14.4 6 13 6 9Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/></svg></span>
+<div class="notify-copy"><strong>Notifikasi pengingat</strong><span id="notify-status" role="status">Memeriksa izin notifikasi…</span></div>
+<button class="btn-subtle" id="notify-enable" type="button" hidden>Aktifkan notifikasi</button>
+</div>
+<div id="schedule-list"></div>
+</div>
+<p class="schedule-note">Waktu dalam WIB. Pengingat berjalan selama PWA JAK 101 FM terbuka, boleh di latar belakang. Jadwal mengikuti informasi resmi JAK 101 FM dan dapat berubah sewaktu-waktu.</p>
+</section>
+</section>
 <section class="social" aria-labelledby="social-title">
 <div class="social-head">
 <p class="eyebrow">Tetap terhubung</p>
@@ -252,6 +390,7 @@ footer a svg{width:12px;height:12px}
 </section>
 <footer><span>Sumber siaran</span><a href="https://open.noice.id/catalog/92ef0b2b-061a-482d-bf2c-8b9fe6a49d84" target="_blank" rel="noopener noreferrer">Dengarkan di NOICE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></footer>
 </main>
+<div class="toasts" id="toasts" role="region" aria-label="Pemberitahuan" aria-live="polite"></div>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -300,26 +439,416 @@ radio.addEventListener('playing', () => {
 radio.addEventListener('waiting', connecting);
 radio.addEventListener('error', () => { if (active && radio.error) stop(true); });
 radio.addEventListener('ended', () => { if (active) stop(true); });
+let userVolume = Number(volume.value) / 100;
+let userMuted = false;
+let fadeFactor = 1;
+function applyGain() {
+  radio.muted = userMuted;
+  radio.volume = Math.max(0, Math.min(1, userVolume * fadeFactor));
+}
 function updateVolume() {
-  const quiet = radio.muted || radio.volume === 0;
-  byId('level').textContent = Math.round((radio.muted ? 0 : radio.volume) * 100) + '%';
+  const quiet = userMuted || userVolume === 0;
+  byId('level').textContent = Math.round((userMuted ? 0 : userVolume) * 100) + '%';
   const label = quiet ? 'Aktifkan suara' : 'Bisukan suara';
   mute.setAttribute('aria-label', label);
   mute.title = label;
   byId('waves').setAttribute('d', quiet ? 'm16 9 6 6m0-6-6 6' : 'M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14');
 }
-volume.addEventListener('input', () => {
-  radio.muted = false;
-  radio.volume = Number(volume.value) / 100;
+function applyOutput() {
+  applyGain();
   updateVolume();
+}
+volume.addEventListener('input', () => {
+  userMuted = false;
+  userVolume = Number(volume.value) / 100;
+  applyOutput();
 });
 mute.addEventListener('click', () => {
-  if (radio.volume === 0) { volume.value = '75'; radio.volume = 0.75; radio.muted = false; }
-  else { radio.muted = !radio.muted; }
-  updateVolume();
+  if (userVolume === 0) { volume.value = '75'; userVolume = 0.75; userMuted = false; }
+  else { userMuted = !userMuted; }
+  applyOutput();
 });
-radio.volume = Number(volume.value) / 100;
-updateVolume();
+applyOutput();
+
+/* ---------- Utilitas bersama (WIB, penyimpanan lokal, toast) ---------- */
+const DAY_MS = 86400000;
+const WIB_OFFSET_MS = 7 * 3600000;
+const store = {
+  get(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch {}
+  }
+};
+function pad2(value) { return String(value).padStart(2, '0'); }
+function wibParts(ms) {
+  const d = new Date(ms + WIB_OFFSET_MS);
+  return {
+    year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, date: d.getUTCDate(),
+    day: d.getUTCDay(), hour: d.getUTCHours(), minute: d.getUTCMinutes(), second: d.getUTCSeconds(),
+    minutes: d.getUTCHours() * 60 + d.getUTCMinutes()
+  };
+}
+function wibDateKey(ms) {
+  const p = wibParts(ms);
+  return p.year + '-' + pad2(p.month) + '-' + pad2(p.date);
+}
+function wibClock(ms) {
+  const p = wibParts(ms);
+  return pad2(p.hour) + '.' + pad2(p.minute) + ' WIB';
+}
+
+const toastHost = byId('toasts');
+const BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.6 5.4 2.4 6.2.3.3.1.8-.4.8H4c-.5 0-.7-.5-.4-.8C4.4 14.4 6 13 6 9Z"/><path d="M10 19.2a2.2 2.2 0 0 0 4 0"/></svg>';
+const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg>';
+function dismissToast(node) {
+  if (!node || node.dataset.leaving) return;
+  node.dataset.leaving = 'true';
+  node.classList.add('is-leaving');
+  setTimeout(() => node.remove(), 220);
+}
+function showToast(title, message, options = {}) {
+  const node = document.createElement('div');
+  node.className = 'toast';
+  node.setAttribute('role', 'status');
+  const icon = document.createElement('span');
+  icon.className = 'toast-icon';
+  icon.innerHTML = options.icon === 'moon' ? MOON_SVG : BELL_SVG;
+  const body = document.createElement('div');
+  body.className = 'toast-body';
+  const heading = document.createElement('strong');
+  heading.textContent = title;
+  const text = document.createElement('p');
+  text.textContent = message;
+  body.append(heading, text);
+  if (options.actionLabel && typeof options.onAction === 'function') {
+    const actions = document.createElement('div');
+    actions.className = 'toast-actions';
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.className = 'toast-action';
+    action.textContent = options.actionLabel;
+    action.addEventListener('click', () => { options.onAction(); dismissToast(node); });
+    actions.append(action);
+    body.append(actions);
+  }
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'toast-close';
+  close.setAttribute('aria-label', 'Tutup pemberitahuan');
+  close.textContent = '\u00d7';
+  close.addEventListener('click', () => dismissToast(node));
+  node.append(icon, body, close);
+  toastHost.append(node);
+  while (toastHost.children.length > 3) toastHost.firstElementChild.remove();
+  setTimeout(() => dismissToast(node), options.duration || 12000);
+}
+
+/* ---------- Sleep timer ---------- */
+const SLEEP_KEY = 'jak101fm.sleep.v1';
+const SLEEP_FADE_MS = 10000;
+const SLEEP_MAX_MIN = 600;
+const sleepBadge = byId('sleep-badge');
+const sleepFace = byId('sleep-face');
+const sleepDigits = byId('sleep-countdown');
+const sleepUntil = byId('sleep-until');
+const sleepCancel = byId('sleep-cancel');
+const sleepCustom = byId('sleep-custom');
+const sleepPresets = Array.from(document.querySelectorAll('[data-sleep-min]'));
+let sleepState = null;
+let sleepTicker = null;
+
+function formatSleepLeft(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
+}
+function renderSleep(remaining) {
+  const armed = Boolean(sleepState);
+  sleepFace.dataset.armed = String(armed);
+  sleepBadge.dataset.on = String(armed);
+  sleepBadge.textContent = armed ? 'Aktif' : 'Mati';
+  sleepCancel.hidden = !armed;
+  if (!armed) {
+    sleepDigits.textContent = '00:00';
+    sleepUntil.textContent = 'Timer belum aktif';
+    sleepPresets.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+    return;
+  }
+  const left = typeof remaining === 'number' ? remaining : sleepState.deadline - Date.now();
+  sleepDigits.textContent = formatSleepLeft(left);
+  sleepUntil.textContent = 'Berhenti pukul ' + wibClock(sleepState.deadline) + ' \u00b7 ' + sleepState.minutes + ' menit';
+  sleepPresets.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.sleepMin) === sleepState.minutes)));
+}
+function stopSleepTicker() {
+  if (sleepTicker) { clearInterval(sleepTicker); sleepTicker = null; }
+}
+function finishSleep() {
+  const wasActive = active;
+  stopSleepTicker();
+  sleepState = null;
+  fadeFactor = 1;
+  applyOutput();
+  store.remove(SLEEP_KEY);
+  renderSleep();
+  if (wasActive) {
+    stop();
+    byId('status').textContent = 'Sleep timer selesai \u00b7 siaran dihentikan';
+    showToast('Sleep timer selesai', 'Siaran sudah dihentikan. Selamat beristirahat!', { icon: 'moon' });
+  } else {
+    showToast('Sleep timer selesai', 'Waktu timer sudah habis.', { icon: 'moon' });
+  }
+}
+function sleepTick() {
+  if (!sleepState) return;
+  const remaining = sleepState.deadline - Date.now();
+  if (remaining <= 0) { finishSleep(); return; }
+  fadeFactor = active ? Math.min(1, remaining / SLEEP_FADE_MS) : 1;
+  applyGain();
+  renderSleep(remaining);
+}
+function armSleep(minutes) {
+  const deadline = Date.now() + minutes * 60000;
+  sleepState = { deadline: deadline, minutes: minutes };
+  store.set(SLEEP_KEY, sleepState);
+  stopSleepTicker();
+  fadeFactor = 1;
+  applyGain();
+  renderSleep(deadline - Date.now());
+  sleepTicker = setInterval(sleepTick, 100);
+}
+function clearSleep() {
+  stopSleepTicker();
+  sleepState = null;
+  fadeFactor = 1;
+  applyOutput();
+  store.remove(SLEEP_KEY);
+  renderSleep();
+  showToast('Sleep timer dibatalkan', 'Siaran akan terus berjalan sampai kamu menghentikannya.', { icon: 'moon', duration: 6000 });
+}
+sleepPresets.forEach(btn => btn.addEventListener('click', () => armSleep(Number(btn.dataset.sleepMin))));
+byId('sleep-set').addEventListener('click', () => {
+  const minutes = Math.round(Number(sleepCustom.value));
+  if (!sleepCustom.value || !Number.isFinite(minutes) || minutes < 1 || minutes > SLEEP_MAX_MIN) {
+    showToast('Durasi belum sesuai', 'Isi angka 1 sampai ' + SLEEP_MAX_MIN + ' menit.', { icon: 'moon', duration: 6000 });
+    sleepCustom.focus();
+    return;
+  }
+  armSleep(minutes);
+  sleepCustom.value = '';
+});
+sleepCustom.addEventListener('keydown', event => {
+  if (event.key === 'Enter') { event.preventDefault(); byId('sleep-set').click(); }
+});
+sleepCancel.addEventListener('click', clearSleep);
+(function initSleep() {
+  const saved = store.get(SLEEP_KEY, null);
+  if (saved && Number.isFinite(saved.deadline) && Number.isFinite(saved.minutes) && saved.minutes >= 1 && saved.minutes <= SLEEP_MAX_MIN && saved.deadline > Date.now()) {
+    sleepState = saved;
+    sleepTicker = setInterval(sleepTick, 100);
+    renderSleep();
+  } else {
+    if (saved) store.remove(SLEEP_KEY);
+    renderSleep();
+  }
+})();
+
+/* ---------- Jadwal program & pengingat ---------- */
+const SCHEDULE = [
+  { id: 'sarapan', group: 'weekday', days: [1, 2, 3, 4, 5], start: 360, end: 600, title: 'Sarapan Seru', daysLabel: 'Senin\u2013Jumat', hosts: 'Duo Bahlul (Sahil & Kamal)' },
+  { id: 'jbm-pagi', group: 'weekday', days: [1, 2, 3, 4, 5], start: 600, end: 780, title: 'JAK Best Music', daysLabel: 'Senin\u2013Jumat', hosts: 'Bella (Sen\u2013Sel) \u00b7 Davy (Rab) \u00b7 Caesar (Kam\u2013Jum)' },
+  { id: 'jbm-siang', group: 'weekday', days: [1, 2, 3, 4, 5], start: 780, end: 960, title: 'JAK Best Music', daysLabel: 'Senin\u2013Jumat', hosts: 'Davy (Sen\u2013Sel) \u00b7 Aisha (Rab) \u00b7 Hanny (Kam\u2013Jum)' },
+  { id: 'spk', group: 'weekday', days: [1, 2, 3, 4, 5], start: 960, end: 1200, title: 'Siaran Pulang Kerja', daysLabel: 'Senin\u2013Jumat', hosts: 'Molan & Vecky' },
+  { id: 'jbm-malam', group: 'weekday', days: [1, 2, 3, 4, 5], start: 1200, end: 1440, title: 'JAK Best Music', daysLabel: 'Senin\u2013Jumat', hosts: 'Hanny (Sen\u2013Sel) \u00b7 Bella (Rab) \u00b7 Cindy (Kam\u2013Jum)' },
+  { id: 'jbm-weekend', group: 'weekend', days: [6, 0], start: 540, end: 780, title: 'JAK Best Music', daysLabel: 'Sabtu\u2013Minggu', hosts: 'Aisha (minggu ganjil) \u00b7 Caesar (minggu genap)' }
+];
+const REMIND_KEY = 'jak101fm.reminders.v1';
+const FIRED_KEY = 'jak101fm.reminders.fired.v1';
+const REMIND_GRACE_MS = 3 * 60000;
+const scheduleList = byId('schedule-list');
+const notifyStatus = byId('notify-status');
+const notifyEnable = byId('notify-enable');
+let reminders = new Set((store.get(REMIND_KEY, []) || []).filter(id => SCHEDULE.some(slot => slot.id === id)));
+let firedReminders = store.get(FIRED_KEY, {});
+if (!firedReminders || typeof firedReminders !== 'object' || Array.isArray(firedReminders)) firedReminders = {};
+const slotById = id => SCHEDULE.find(slot => slot.id === id);
+function formatSlotTime(minutes) {
+  if (minutes >= 1440) return '24.00';
+  return pad2(Math.floor(minutes / 60)) + '.' + pad2(minutes % 60);
+}
+function slotRange(slot) {
+  return formatSlotTime(slot.start) + '\u2013' + formatSlotTime(slot.end) + ' WIB';
+}
+function makeEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function updateBell(button, slot, pressed) {
+  button.setAttribute('aria-pressed', String(pressed));
+  button.setAttribute('aria-label', (pressed ? 'Matikan pengingat ' : 'Ingatkan saya saat ') + slot.title + ' (' + slotRange(slot) + ')');
+  button.title = pressed ? 'Pengingat aktif \u2014 klik untuk mematikan' : 'Ingatkan saya saat acara dimulai';
+}
+function renderSchedule() {
+  scheduleList.textContent = '';
+  ['weekday', 'weekend'].forEach(group => {
+    scheduleList.append(makeEl('h3', 'schedule-group', group === 'weekday' ? 'Senin\u2013Jumat' : 'Sabtu\u2013Minggu'));
+    SCHEDULE.filter(slot => slot.group === group).forEach(slot => {
+      const row = makeEl('div', 'show');
+      row.dataset.id = slot.id;
+      const time = makeEl('div', 'show-time');
+      time.append(makeEl('span', 'show-start', formatSlotTime(slot.start)), makeEl('span', 'show-end', formatSlotTime(slot.end) + ' WIB'));
+      const info = makeEl('div', 'show-info');
+      const top = makeEl('div', 'show-top');
+      const live = makeEl('span', 'show-now', 'Sedang berlangsung');
+      live.hidden = true;
+      top.append(makeEl('h4', 'show-title', slot.title), live);
+      info.append(top, makeEl('p', 'show-hosts', slot.hosts));
+      const bell = makeEl('button', 'bell');
+      bell.type = 'button';
+      bell.dataset.remind = slot.id;
+      bell.innerHTML = BELL_SVG;
+      updateBell(bell, slot, reminders.has(slot.id));
+      bell.addEventListener('click', () => toggleReminder(slot, bell));
+      row.append(time, info, bell);
+      scheduleList.append(row);
+    });
+  });
+}
+function updateScheduleNow() {
+  const now = wibParts(Date.now());
+  scheduleList.querySelectorAll('.show').forEach(row => {
+    const slot = slotById(row.dataset.id);
+    const live = Boolean(slot) && slot.days.includes(now.day) && now.minutes >= slot.start && now.minutes < slot.end;
+    row.dataset.now = String(live);
+    if (live) row.setAttribute('aria-current', 'true'); else row.removeAttribute('aria-current');
+    const pill = row.querySelector('.show-now');
+    if (pill) pill.hidden = !live;
+  });
+}
+function updateNotifyUI() {
+  let permission = 'unsupported';
+  if ('Notification' in window) permission = Notification.permission;
+  let text;
+  let showButton = false;
+  if (permission === 'unsupported') {
+    text = 'Browser ini belum mendukung notifikasi. Pengingat tetap muncul di dalam aplikasi.';
+  } else if (permission === 'granted') {
+    text = 'Notifikasi aktif. Pengingat muncul sebagai notifikasi sistem dan di dalam aplikasi.';
+  } else if (permission === 'denied') {
+    text = 'Notifikasi diblokir browser. Pengingat hanya muncul di dalam aplikasi; izinkan lewat setelan situs bila perlu.';
+  } else {
+    text = reminders.size > 0
+      ? 'Notifikasi belum diizinkan. Aktifkan agar pengingat muncul saat PWA di latar belakang.'
+      : 'Aktifkan notifikasi agar pengingat muncul saat PWA di latar belakang.';
+    showButton = true;
+  }
+  notifyStatus.textContent = text;
+  notifyEnable.hidden = !showButton;
+}
+async function askNotificationPermission() {
+  if (!('Notification' in window)) { updateNotifyUI(); return; }
+  if (Notification.permission !== 'default') { updateNotifyUI(); return; }
+  try { await Notification.requestPermission(); } catch {}
+  updateNotifyUI();
+}
+async function sendSystemNotification(slot) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const title = slot.title + ' mulai sekarang';
+  const options = {
+    body: 'Sudah mulai di JAK 101 FM 101.0 FM (' + slotRange(slot) + '). Buka aplikasi untuk mendengarkan.',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
+    tag: 'jak101fm-' + slot.id,
+    data: { url: './', slot: slot.id }
+  };
+  try {
+    if ('serviceWorker' in navigator) {
+      const registration = await navigator.serviceWorker.getRegistration();
+      if (registration && registration.showNotification) {
+        await registration.showNotification(title, options);
+        return;
+      }
+    }
+  } catch {}
+  try { new Notification(title, options); } catch {}
+}
+function fireReminder(slot) {
+  showToast(slot.title + ' mulai sekarang', slot.hosts + '. ' + slotRange(slot) + '.', active ? {
+    icon: 'bell', duration: 15000
+  } : {
+    icon: 'bell', duration: 15000,
+    actionLabel: 'Putar siaran',
+    onAction: () => byId('play').click()
+  });
+  sendSystemNotification(slot);
+}
+async function toggleReminder(slot, button) {
+  const turningOn = !reminders.has(slot.id);
+  if (turningOn) reminders.add(slot.id); else reminders.delete(slot.id);
+  store.set(REMIND_KEY, Array.from(reminders));
+  updateBell(button, slot, turningOn);
+  if (turningOn && 'Notification' in window && Notification.permission === 'default') {
+    await askNotificationPermission();
+  }
+  updateNotifyUI();
+  if (turningOn) {
+    showToast('Pengingat disimpan', slot.title + ' (' + slotRange(slot) + ') akan diingatkan saat dimulai.', { icon: 'bell', duration: 5000 });
+    checkReminders();
+  } else {
+    showToast('Pengingat dimatikan', slot.title + ' (' + slotRange(slot) + ') tidak akan diingatkan lagi.', { icon: 'bell', duration: 4000 });
+  }
+}
+function wibSlotStartMs(nowMs, slot) {
+  const p = wibParts(nowMs);
+  return Date.UTC(p.year, p.month - 1, p.date) + slot.start * 60000 - WIB_OFFSET_MS;
+}
+function checkReminders() {
+  updateScheduleNow();
+  if (reminders.size === 0) return;
+  const nowMs = Date.now();
+  const now = wibParts(nowMs);
+  const today = wibDateKey(nowMs);
+  let changed = false;
+  SCHEDULE.forEach(slot => {
+    if (!reminders.has(slot.id) || !slot.days.includes(now.day)) return;
+    const elapsed = nowMs - wibSlotStartMs(nowMs, slot);
+    if (elapsed < 0 || elapsed > REMIND_GRACE_MS) return;
+    const key = today + ':' + slot.id + ':' + slot.start;
+    if (firedReminders[key]) return;
+    firedReminders[key] = nowMs;
+    changed = true;
+    fireReminder(slot);
+  });
+  Object.keys(firedReminders).forEach(key => {
+    if (nowMs - Number(firedReminders[key]) > 14 * DAY_MS) { delete firedReminders[key]; changed = true; }
+  });
+  if (changed) store.set(FIRED_KEY, firedReminders);
+}
+notifyEnable.addEventListener('click', async () => {
+  await askNotificationPermission();
+  if ('Notification' in window && Notification.permission === 'granted') {
+    showToast('Notifikasi pengingat aktif', 'Kami akan mengingatkan saat acara yang kamu tandai dimulai.', { icon: 'bell', duration: 7000 });
+  }
+});
+window.setInterval(checkReminders, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { checkReminders(); updateNotifyUI(); }
+});
+window.addEventListener('focus', () => { checkReminders(); updateNotifyUI(); });
+renderSchedule();
+updateNotifyUI();
+checkReminders();
 </script>
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

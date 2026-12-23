@@ -21,6 +21,9 @@ Kedua tautan tersedia sebagai kartu dengan logo Instagram dan TikTok di halaman 
 ## Fitur
 
 - Pemutar siaran langsung dengan kontrol volume, mute, stop, dan coba lagi saat koneksi terputus.
+- **Sleep timer**: pilih durasi 15, 30, 45, 60, atau 90 menit, atau isi durasi khusus 1–600 menit. Hitung mundur tampil real-time, volume mengecil perlahan di 10 detik terakhir, lalu siaran berhenti otomatis. Timer tetap berjalan setelah halaman dimuat ulang karena tenggatnya disimpan di `localStorage`.
+- **Jadwal & pengingat program**: daftar jadwal JAK 101 FM dalam WIB dengan penanda acara yang sedang berlangsung. Tekan ikon lonceng pada acara untuk mengaktifkan pengingat; saat acara dimulai muncul notifikasi sistem (Notification API via service worker) dan toast di dalam aplikasi. Preferensi pengingat tersimpan di `localStorage`.
+- Notifikasi pengingat memerlukan izin browser dan hanya berjalan selama PWA terbuka (boleh di latar belakang). Tanpa server push, pengingat tidak dapat muncul saat aplikasi ditutup total.
 - Kartu sosial media dengan logo resmi Instagram dan TikTok yang mengarah ke akun `@jak101fm`.
 - Tampilan radio retro yang dirapikan: casing receiver, layar frekuensi dengan efek scanline, needle yang bergerak saat menyambung, dan indikator animasi saat siaran diputar. Responsif untuk jendela PWA, ponsel, dan layar pendek.
 - Font self-hosted (Barlow dan IBM Plex Mono) di folder `fonts/`, jadi tampilan tetap sama dan bisa dipakai offline.
@@ -28,13 +31,28 @@ Kedua tautan tersedia sebagai kartu dengan logo Instagram dan TikTok di halaman 
 - Service worker (`sw.js`) untuk app-shell yang bisa dibuka saat offline (termasuk font dan ikon). Request lintas origin (stream radio dan tautan NOICE/media sosial) tidak disentuh cache.
 - Tanpa build step dan tanpa dependensi — cukup file statis.
 
+## Jadwal program
+
+Waktu dalam WIB. Jadwal mengikuti informasi resmi JAK 101 FM dan dapat berubah sewaktu-waktu; data jadwal ada di konstanta `SCHEDULE` pada `index.html`.
+
+Preferensi pengguna disimpan di `localStorage` dengan kunci `jak101fm.sleep.v1` (tenggat sleep timer), `jak101fm.reminders.v1` (daftar acara yang diingatkan), dan `jak101fm.reminders.fired.v1` (catatan pengingat yang sudah muncul agar tidak dobel).
+
+| Hari | Jam | Program | Penyiar |
+| --- | --- | --- | --- |
+| Senin–Jumat | 06.00–10.00 | Sarapan Seru | Duo Bahlul (Sahil & Kamal) |
+| Senin–Jumat | 10.00–13.00 | JAK Best Music | Bella (Sen–Sel), Davy (Rab), Caesar (Kam–Jum) |
+| Senin–Jumat | 13.00–16.00 | JAK Best Music | Davy (Sen–Sel), Aisha (Rab), Hanny (Kam–Jum) |
+| Senin–Jumat | 16.00–20.00 | Siaran Pulang Kerja | Molan & Vecky |
+| Senin–Jumat | 20.00–24.00 | JAK Best Music | Hanny (Sen–Sel), Bella (Rab), Cindy (Kam–Jum) |
+| Sabtu–Minggu | 09.00–13.00 | JAK Best Music | Aisha (minggu ganjil), Caesar (minggu genap) |
+
 ## Struktur
 
 | File | Keterangan |
 | --- | --- |
 | `index.html` | Halaman aplikasi (HTML, CSS, dan JavaScript inline) |
 | `manifest.webmanifest` | Manifest PWA (nama, ikon, warna tema) |
-| `sw.js` | Service worker app-shell (`jak101fm-shell-v2`) |
+| `sw.js` | Service worker app-shell (`jak101fm-shell-v3`) dan handler klik notifikasi pengingat |
 | `vercel.json` | Header HTTP untuk `sw.js`, manifest, ikon, dan font |
 | `icons/` | Ikon PNG 192, 512, maskable 512, dan apple-touch-icon |
 | `fonts/` | Font WOFF2 self-hosted: Barlow (500/700/800) dan IBM Plex Mono (500/600/700) |

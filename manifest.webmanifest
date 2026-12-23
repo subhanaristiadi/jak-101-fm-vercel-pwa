@@ -2,7 +2,7 @@
   "id": "./",
   "name": "JAK 101 FM · Radio Jakarta",
   "short_name": "JAK 101 FM",
-  "description": "Dengarkan siaran langsung JAK 101 FM Jakarta 101.0 MHz. Pantau juga Instagram dan TikTok @jak101fm.",
+  "description": "Dengarkan siaran langsung JAK 101 FM Jakarta 101.0 MHz dengan sleep timer dan pengingat jadwal program. Pantau juga Instagram dan TikTok @jak101fm.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./",
