@@ -43,8 +43,8 @@ Preferensi pengguna disimpan di `localStorage` dengan kunci `jak101fm.sleep.v1` 
 | Senin–Jumat | 10.00–13.00 | JAK Best Music | Bella (Sen–Sel), Davy (Rab), Caesar (Kam–Jum) |
 | Senin–Jumat | 13.00–16.00 | JAK Best Music | Davy (Sen–Sel), Aisha (Rab), Hanny (Kam–Jum) |
 | Senin–Jumat | 16.00–20.00 | Siaran Pulang Kerja | Molan & Vecky |
-| Senin–Jumat | 20.00–24.00 | JAK Best Music | Hanny (Sen–Sel), Bella (Rab), Cindy (Kam–Jum) |
-| Sabtu–Minggu | 09.00–13.00 | JAK Best Music | Aisha (minggu ganjil), Caesar (minggu genap) |
+| Senin–Jumat | 20.00–24.00 | JAK Best Music | Cindy |
+| Sabtu–Minggu | 09.00–13.00 | JAK Best Music | Caesar |
 
 ## Struktur
 
