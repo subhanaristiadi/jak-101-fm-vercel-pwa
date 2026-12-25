@@ -20,7 +20,8 @@ Kedua tautan tersedia sebagai kartu dengan logo Instagram dan TikTok di halaman 
 
 ## Fitur
 
-- Pemutar siaran langsung dengan kontrol volume, mute, stop, dan coba lagi saat koneksi terputus.
+- Pemutar siaran langsung dengan kontrol volume, mute, dan stop.
+- Reconnect otomatis dengan exponential backoff (1, 2, 4, 8, lalu 16 detik; maksimal 5 percobaan ulang) saat koneksi terputus, stream error/berakhir, atau gagal tersambung dalam 20 detik. Saat perangkat offline, penyambungan ditunda dan otomatis dilanjutkan begitu koneksi internet kembali. Setelah semua percobaan habis, tersedia tombol "Coba lagi" manual dan tautan NOICE.
 - **Sleep timer**: pilih durasi 15, 30, 45, 60, atau 90 menit, atau isi durasi khusus 1–600 menit. Hitung mundur tampil real-time, volume mengecil perlahan di 10 detik terakhir, lalu siaran berhenti otomatis. Timer tetap berjalan setelah halaman dimuat ulang karena tenggatnya disimpan di `localStorage`.
 - **Jadwal & pengingat program**: daftar jadwal JAK 101 FM dalam WIB dengan penanda acara yang sedang berlangsung. Tekan ikon lonceng pada acara untuk mengaktifkan pengingat; saat acara dimulai muncul notifikasi sistem (Notification API via service worker) dan toast di dalam aplikasi. Preferensi pengingat tersimpan di `localStorage`.
 - Notifikasi pengingat memerlukan izin browser dan hanya berjalan selama PWA terbuka (boleh di latar belakang). Tanpa server push, pengingat tidak dapat muncul saat aplikasi ditutup total.

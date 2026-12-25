@@ -398,47 +398,131 @@ const radio = byId('radio');
 const volume = byId('volume');
 const mute = byId('mute');
 const stream = 'https://ic2.mari.co.id:8443/jakfm';
+const CONNECT_TIMEOUT_MS = 20000;
+const RECONNECT_BASE_MS = 1000;
+const RECONNECT_MAX_MS = 30000;
+const RECONNECT_MAX_ATTEMPTS = 5;
 let active = false;
 let attempt = 0;
-let timer;
+let failures = 0;
+let retryPending = false;
+let reconnectAt = 0;
+let timer = null;
+let retryTimer = null;
+let countdownTimer = null;
 function show(state, message) {
   document.body.dataset.state = state;
   document.body.dataset.active = String(active);
   byId('status').textContent = message;
   byId('action').textContent = active ? 'Hentikan' : state === 'error' ? 'Coba lagi' : 'Putar siaran';
 }
+function clearTimers() {
+  clearTimeout(timer);
+  clearTimeout(retryTimer);
+  clearInterval(countdownTimer);
+  timer = retryTimer = countdownTimer = null;
+  reconnectAt = 0;
+}
 function stop(failed = false) {
   active = false;
+  retryPending = false;
+  failures = 0;
   attempt++;
-  clearTimeout(timer);
+  clearTimers();
   radio.pause();
   radio.removeAttribute('src');
   radio.load();
   show(failed ? 'error' : 'stopped', failed ? 'Siaran gagal tersambung. Coba lagi atau dengarkan di NOICE.' : 'Siaran dihentikan');
 }
 function connecting() {
-  if (!active) return;
-  show('loading', 'Menghubungkan ke siaran…');
+  if (!active || retryPending) return;
+  show('loading', failures ? `Menyambung ulang… (percobaan ${failures}/${RECONNECT_MAX_ATTEMPTS})` : 'Menghubungkan ke siaran…');
   clearTimeout(timer);
-  timer = setTimeout(() => stop(true), 20000);
+  const current = attempt;
+  timer = setTimeout(() => {
+    if (active && attempt === current && !retryPending) scheduleReconnect();
+  }, CONNECT_TIMEOUT_MS);
 }
-byId('play').addEventListener('click', async () => {
-  if (active) { stop(); return; }
-  active = true;
-  const current = ++attempt;
+function tuneIn() {
+  if (!active) return;
+  retryPending = false;
+  clearTimers();
+  attempt++;
+  const current = attempt;
   connecting();
   radio.src = stream;
-  try { await radio.play(); }
-  catch { if (attempt === current) stop(true); }
+  let playback;
+  try { playback = radio.play(); }
+  catch { if (active && attempt === current && !retryPending) scheduleReconnect(); return; }
+  if (playback && typeof playback.catch === 'function') {
+    playback.catch(() => { if (active && attempt === current && !retryPending) scheduleReconnect(); });
+  }
+}
+function showReconnectWait() {
+  if (!navigator.onLine) {
+    show('loading', 'Tidak ada koneksi internet. Akan menyambung saat online…');
+    return;
+  }
+  const seconds = Math.max(1, Math.ceil((reconnectAt - Date.now()) / 1000));
+  show('loading', `Koneksi terputus. Menyambung ulang dalam ${seconds} detik (percobaan ${failures}/${RECONNECT_MAX_ATTEMPTS})…`);
+}
+function scheduleReconnect() {
+  if (!active || retryPending) return;
+  clearTimeout(timer);
+  timer = null;
+  attempt++;
+  if (failures >= RECONNECT_MAX_ATTEMPTS) { stop(true); return; }
+  retryPending = true;
+  radio.pause();
+  radio.removeAttribute('src');
+  radio.load();
+  failures++;
+  clearTimeout(retryTimer);
+  clearInterval(countdownTimer);
+  retryTimer = countdownTimer = null;
+  if (!navigator.onLine) {
+    reconnectAt = 0;
+    showReconnectWait();
+    return;
+  }
+  const delay = Math.min(RECONNECT_BASE_MS * 2 ** (failures - 1), RECONNECT_MAX_MS);
+  reconnectAt = Date.now() + delay;
+  showReconnectWait();
+  countdownTimer = setInterval(showReconnectWait, 500);
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+    reconnectAt = 0;
+    if (active && retryPending) tuneIn();
+  }, delay);
+}
+byId('play').addEventListener('click', () => {
+  if (active) { stop(); return; }
+  active = true;
+  failures = 0;
+  tuneIn();
 });
 radio.addEventListener('playing', () => {
-  if (!active || radio.paused) return;
-  clearTimeout(timer);
+  if (!active || radio.paused || retryPending) return;
+  clearTimers();
+  failures = 0;
   show('playing', 'Siaran langsung');
 });
 radio.addEventListener('waiting', connecting);
-radio.addEventListener('error', () => { if (active && radio.error) stop(true); });
-radio.addEventListener('ended', () => { if (active) stop(true); });
+radio.addEventListener('error', () => { if (active && radio.error) scheduleReconnect(); });
+radio.addEventListener('ended', () => { if (active) scheduleReconnect(); });
+window.addEventListener('online', () => {
+  if (active && retryPending) tuneIn();
+});
+window.addEventListener('offline', () => {
+  if (!active || !retryPending) return;
+  clearTimeout(retryTimer);
+  clearInterval(countdownTimer);
+  retryTimer = countdownTimer = null;
+  reconnectAt = 0;
+  showReconnectWait();
+});
 let userVolume = Number(volume.value) / 100;
 let userMuted = false;
 let fadeFactor = 1;
